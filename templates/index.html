@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Supply Chain Intelligence 🚀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: -webkit-linear-gradient(right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .accuracy-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input, select {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .predict-btn {
+            grid-column: span 2;
+            background: linear-gradient(to right, #3b82f6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.6);
+        }
+
+        .result-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .status-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            transition: all 0.5s ease;
+            border: 2px solid var(--glass-border);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+        }
+        
+        .status-circle.green {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 50px rgba(16, 185, 129, 0.2), inset 0 0 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .status-circle.red {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--accent-red);
+            box-shadow: 0 0 50px rgba(239, 68, 68, 0.2), inset 0 0 30px rgba(239, 68, 68, 0.1);
+        }
+
+        .status-icon {
+            font-size: 4rem;
+        }
+
+        .risk-label {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence-label {
+            font-size: 3rem;
+            font-weight: 800;
+            background: -webkit-linear-gradient(right, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+        
+        .math-debug {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #a78bfa;
+            text-align: left;
+            width: 100%;
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .predict-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Form Panel -->
+    <div class="glass-panel">
+        <h1>Transaction Interface</h1>
+        <div class="accuracy-badge">⚡ System Deep Learning Accuracy: 92.15%</div>
+        
+        <form id="predictForm" class="form-grid">
+            <!-- Simulated User Input Area -->
+            <div class="input-group">
+                <label>Customer Pre-Selection City</label>
+                <select name="city" required>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Bhopal">Bhopal</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Delhi" selected>Delhi</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Indore">Indore</option>
+                    <option value="Jaipur">Jaipur</option>
+                    <option value="Kanpur">Kanpur</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Lucknow">Lucknow</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Nagpur">Nagpur</option>
+                    <option value="Patna">Patna</option>
+                    <option value="Pimpri-Chinchwad">Pimpri-Chinchwad</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Surat">Surat</option>
+                    <option value="Thane">Thane</option>
+                    <option value="Vadodara">Vadodara</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Location Type</label>
+                <select name="location_type" required>
+                    <option value="Metro">Metro</option>
+                    <option value="Tier-1">Tier-1</option>
+                    <option value="Tier-2">Tier-2</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>City Population</label>
+                <input type="number" name="population" value="2500000" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Distance from Warehouse (km)</label>
+                <input type="number" name="distance_km" value="15" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Order Cart Value (₹)</label>
+                <input type="number" name="order_value" value="2500" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Payment Method Selection</label>
+                <select name="payment_mode" required>
+                    <option value="COD" selected>Cash On Delivery (COD)</option>
+                    <option value="Prepaid">Prepaid (Credit/UPI)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Preferred Payment Mode</label>
+                <select name="preferred_payment" required>
+                    <option value="COD">Cash On Delivery (COD)</option>
+                    <option value="Prepaid" selected>Prepaid (Credit/UPI)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Expected Delivery Days</label>
+                <input type="number" name="delivery_days" value="2" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Customer Account Age (Days)</label>
+                <input type="number" name="customer_age_days" value="15" step="0.01" required>
+            </div>
+
+            <!-- Database Lookups -->
+            <div class="input-group">
+                <label>Past Total Orders</label>
+                <input type="number" name="total_past_orders" value="5" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Past Packages Returned</label>
+                <input type="number" name="past_rto_count" value="4" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label>Was Last Order Returned?</label>
+                <select name="last_order_returned" required>
+                    <option value="1">Yes (Returned)</option>
+                    <option value="0" selected>No (Delivered)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label>Kaggle Avg Income (Index)</label>
+                <input type="number" step="0.01" name="kaggle_avg_income_index" value="0.4" required>
+            </div>
+            <div class="input-group">
+                <label>Pincode RTO Risk (Index)</label>
+                <input type="number" step="0.01" name="kaggle_inherent_rto_risk" value="0.5" required>
+            </div>
+            <div class="input-group">
+                <label>Neighborhood Logistic Tier</label>
+                <select name="kaggle_socioeconomic_tier" required>
+                    <option value="Tier 1">Tier 1 (High Income)</option>
+                    <option value="Tier 2" selected>Tier 2 (Middle Income)</option>
+                    <option value="Tier 3">Tier 3 (Low Income)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Pincode Logistics Accessibility</label>
+                <select name="kaggle_logistics_accessibility" required>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <button type="submit" class="predict-btn" id="btnText">Analyze Full Matrix Risk</button>
+        </form>
+    </div>
+
+    <!-- Prediction Panel -->
+    <div class="glass-panel result-panel">
+        <h2 style="margin-top: 0; color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase;">Deep Learning Neural Output</h2>
+        
+        <div class="status-circle" id="statusCircle">
+            <span class="status-icon" id="statusIcon">🧠</span>
+        </div>
+        
+        <div class="risk-label" id="riskStatus">Waiting for input...</div>
+        <div class="confidence-label" id="confidenceScore">--%</div>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Confidence in Prediction</p>
+        
+        <div class="math-debug" id="mathDebug">
+            <!-- Computed backend math appears here -->
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('predictForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnText');
+    btn.innerHTML = 'Analyzing Tensor Graph...';
+    btn.style.opacity = '0.7';
+    
+    // Build JSON payload
+    const formData = new FormData(e.target);
+    const payload = Object.fromEntries(formData.entries());
+    
+    try {
+        const response = await fetch('/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        
+        const data = await response.json();
+        
+        // Update UI
+        const circle = document.getElementById('statusCircle');
+        const icon = document.getElementById('statusIcon');
+        const status = document.getElementById('riskStatus');
+        const score = document.getElementById('confidenceScore');
+        const debug = document.getElementById('mathDebug');
+        
+        circle.className = 'status-circle'; // reset
+        
+        if(data.rto_label === 1) {
+            circle.classList.add('red');
+            icon.innerHTML = '🚨';
+            status.style.color = 'var(--accent-red)';
+        } else {
+            circle.classList.add('green');
+            icon.innerHTML = '✅';
+            status.style.color = 'var(--accent-green)';
+        }
+        
+        status.innerHTML = data.risk_status;
+        score.innerHTML = data.confidence;
+        
+        // Display backend math
+        debug.style.display = 'block';
+        debug.innerHTML = `> Server Derived Analytics:<br>
+> Expected RTO Rate: ${data.engineered_metrics.rto_rate_calculated}<br>
+> High Value COD Protocol Trip: ${data.engineered_metrics.high_value_cod_flag}<br>
+> COD Interactive Risk Factor: ${data.engineered_metrics.cod_rto_interaction}`;
+        
+    } catch(err) {
+        alert("Server Error: Ensure app.py is running!");
+    } finally {
+        btn.innerHTML = 'Analyze Real-Time Risk';
+        btn.style.opacity = '1';
+    }
+});
+</script>
+
+</body>
+</html>
